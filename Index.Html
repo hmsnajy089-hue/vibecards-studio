@@ -36,7 +36,6 @@
       margin: 0 auto;
     }
 
-    /* شاشة الدخول */
     .gate {
       max-width: 460px;
       margin: 48px auto;
@@ -48,16 +47,8 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .gate h1 {
-      margin: 0 0 8px;
-      font-size: 1.75rem;
-    }
-
-    .gate p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .gate h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    .gate p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
 
     .gate input {
       width: 100%;
@@ -85,16 +76,11 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     button:active { transform: scale(0.97); }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
+    .btn-gold { background: var(--gold); color: var(--ink); }
     .btn-ghost {
       background: var(--surface-2);
       color: var(--cream);
@@ -103,7 +89,6 @@
 
     .hidden { display: none !important; }
 
-    /* الهيدر والمؤقت */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -117,18 +102,8 @@
       margin-bottom: 20px;
     }
 
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .timer-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .timer-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .clock {
       font-variant-numeric: tabular-nums;
@@ -141,7 +116,6 @@
       border: 1px solid var(--border);
     }
 
-    /* التخطيط الرئيسي */
     .layout {
       display: grid;
       grid-template-columns: 1.25fr 0.95fr;
@@ -159,9 +133,30 @@
       padding: 20px;
     }
 
-    .card-panel h2 {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
+    .card-panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
+
+    .lock-box {
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: 20px;
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+    }
+
+    .lock-icon { font-size: 2.3rem; margin-bottom: 10px; }
+    .lock-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .lock-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 16px; }
+
+    .reward-banner {
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      color: var(--gold);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      text-align: center;
     }
 
     .thumbs {
@@ -184,16 +179,9 @@
       font-size: 0.85rem;
     }
 
-    .thumb-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .thumb-btn.active { border-color: var(--gold); color: var(--gold); }
 
-    .stage-area {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
+    .stage-area { display: flex; justify-content: center; margin-bottom: 16px; }
 
     .photocard {
       width: 270px;
@@ -233,6 +221,7 @@
       text-align: center;
       padding: 16px;
       font-size: 0.9rem;
+      line-height: 1.5;
     }
 
     .card-footer {
@@ -245,12 +234,7 @@
       font-size: 0.95rem;
     }
 
-    .stickers-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .stickers-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
     .stickers-overlay {
       position: absolute;
@@ -282,11 +266,7 @@
       border: 1px solid var(--border);
     }
 
-    .task-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--gold);
-    }
+    .task-item input { width: 18px; height: 18px; accent-color: var(--gold); }
 
     textarea {
       width: 100%;
@@ -314,7 +294,6 @@
 </head>
 <body>
   <div class="shell">
-    <!-- شاشة الدخول -->
     <section class="gate" id="gateView">
       <h1>✨ VibeCards Studio</h1>
       <p>مساحة هادية لبطاقاتكِ، مؤقت التركيز، ومهام يومكِ بتصميم جديد.</p>
@@ -325,12 +304,11 @@
       </div>
     </section>
 
-    <!-- التطبيق الرئيسي -->
     <main class="hidden" id="appView">
       <header class="topbar">
         <div>
           <strong id="welcomeTitle">أهلاً يا همس</strong>
-          <div class="brand-sub">VibeCards Studio • نسخة جديدة</div>
+          <div class="brand-sub">VibeCards Studio • الفوتوكارد مكافأة نهاية المؤقت</div>
         </div>
         <div class="timer-wrap">
           <span class="clock" id="clock">25:00</span>
@@ -342,35 +320,52 @@
 
       <div class="layout">
         <section class="card-panel">
-          <h2>اختاري فوتوكارد (1 – 7)</h2>
-          <div class="thumbs" id="thumbs"></div>
+          <h2>فوتوكاردات المكافأة (1 – 7)</h2>
 
-          <div class="stage-area">
-            <div class="photocard" id="photocard">
-              <div class="photo-frame" id="photoFrame">
-                <img id="cardImg" src="images/1.jpg" alt="بطاقة 1" />
-                <div class="stickers-overlay" id="stickersOverlay"></div>
-              </div>
-              <div class="card-footer">
-                <span id="cardCaption">بطاقة #1</span>
-                <span id="cardBadge">VIBE</span>
+          <div class="lock-box" id="lockedPanel">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">الفوتوكاردات مقفولة حالياً</div>
+            <div class="lock-sub">
+              كمّلي المؤقت لين يوصل <strong>00:00</strong> وراح تطلع لكِ الفوتوكاردات تلقائياً كمكافأة.
+            </div>
+            <button class="btn-ghost" id="previewUnlockBtn">تجربة فتح المكافأة الآن</button>
+          </div>
+
+          <div class="hidden" id="unlockedPanel">
+            <div class="reward-banner" id="rewardBanner">
+              🎉 انتهى الوقت! اختاري فوتوكاردكِ وزينيها
+            </div>
+
+            <div class="thumbs" id="thumbs"></div>
+
+            <div class="stage-area">
+              <div class="photocard" id="photocard">
+                <div class="photo-frame" id="photoFrame">
+                  <img id="cardImg" src="images/1.jpg" alt="بطاقة 1" />
+                  <div class="stickers-overlay" id="stickersOverlay"></div>
+                </div>
+                <div class="card-footer">
+                  <span id="cardCaption">بداية رايقة</span>
+                  <span id="cardBadge">01</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="stickers-row" id="stickersRow">
-            <button class="btn-ghost" data-st="🎀">🎀</button>
-            <button class="btn-ghost" data-st="✨">✨</button>
-            <button class="btn-ghost" data-st="☕">☕</button>
-            <button class="btn-ghost" data-st="🌸">🌸</button>
-            <button class="btn-ghost" data-st="🌙">🌙</button>
-            <button class="btn-ghost" id="clearSt">مسح الملصقات</button>
-          </div>
+            <div class="stickers-row" id="stickersRow">
+              <button class="btn-ghost" data-st="🎀">🎀</button>
+              <button class="btn-ghost" data-st="✨">✨</button>
+              <button class="btn-ghost" data-st="☕">☕</button>
+              <button class="btn-ghost" data-st="🌸">🌸</button>
+              <button class="btn-ghost" data-st="🌙">🌙</button>
+              <button class="btn-ghost" id="clearSt">مسح الملصقات</button>
+            </div>
 
-          <div class="stickers-row">
-            <button class="btn-ghost" data-frame="none">بدون إطار</button>
-            <button class="btn-ghost" data-frame="2px dashed #f5c451">متقطع ذهبي</button>
-            <button class="btn-ghost" data-frame="3px solid #f472b6">وردي ناعم</button>
+            <div class="stickers-row">
+              <button class="btn-ghost" data-frame="none">بدون إطار</button>
+              <button class="btn-ghost" data-frame="2px dashed #f5c451">متقطع ذهبي</button>
+              <button class="btn-ghost" data-frame="3px solid #f472b6">وردي ناعم</button>
+              <button class="btn-ghost" id="lockAgainBtn">قفل الفوتوكاردات</button>
+            </div>
           </div>
         </section>
 
@@ -378,7 +373,7 @@
           <h2>قائمة اليوم</h2>
           <ul class="task-list">
             <li class="task-item"><input type="checkbox" /> <span>أجهّز قهوتي وأبدأ جلسة 25 دقيقة</span></li>
-            <li class="task-item"><input type="checkbox" /> <span>أختار بطاقة تناسب مودي اليوم</span></li>
+            <li class="task-item"><input type="checkbox" /> <span>أنتظر نهاية المؤقت لفتح البطاقات</span></li>
             <li class="task-item"><input type="checkbox" /> <span>أكتب سطرين في الدفتر</span></li>
           </ul>
 
@@ -395,13 +390,13 @@
 
   <script>
     const CARDS = [
-      { id: 1, file: "images/1.jpg", caption: "بداية رايقة", badge: "01" },
-      { id: 2, file: "images/2.jpg", caption: "لحظة تركيز", badge: "02" },
-      { id: 3, file: "images/3.jpg", caption: "طاقة حلوة", badge: "03" },
-      { id: 4, file: "images/4.jpg", caption: "تفاصيل صغيرة", badge: "04" },
-      { id: 5, file: "images/5.jpg", caption: "هدوء مساء", badge: "05" },
-      { id: 6, file: "images/6.jpg", caption: "خطوة ثابتة", badge: "06" },
-      { id: 7, file: "images/7.jpg", caption: "إصدار مميز", badge: "07" }
+      { id: 1, paths: ["images/1.jpg", "1.jpg"], caption: "بداية رايقة", badge: "01" },
+      { id: 2, paths: ["images/2.jpg", "2.jpg"], caption: "لحظة تركيز", badge: "02" },
+      { id: 3, paths: ["images/3.jpg", "3.jpg"], caption: "طاقة حلوة", badge: "03" },
+      { id: 4, paths: ["images/4.jpg", "4.jpg"], caption: "تفاصيل صغيرة", badge: "04" },
+      { id: 5, paths: ["images/5.jpg", "5.jpg"], caption: "هدوء مساء", badge: "05" },
+      { id: 6, paths: ["images/6.jpg", "6.jpg"], caption: "خطوة ثابتة", badge: "06" },
+      { id: 7, paths: ["images/7.jpg", "7.jpg"], caption: "إصدار مميز", badge: "07" }
     ];
 
     const gateView = document.getElementById("gateView");
@@ -428,7 +423,8 @@
     const savedUser = localStorage.getItem("vc_user");
     if (savedUser) openApp(savedUser);
 
-    // البطاقات
+    const lockedPanel = document.getElementById("lockedPanel");
+    const unlockedPanel = document.getElementById("unlockedPanel");
     const thumbs = document.getElementById("thumbs");
     const cardImg = document.getElementById("cardImg");
     const cardCaption = document.getElementById("cardCaption");
@@ -438,6 +434,17 @@
 
     let activeIndex = 0;
     let stickers = [];
+    let rewardUnlocked = false;
+
+    function setRewardState(unlocked) {
+      rewardUnlocked = unlocked;
+      lockedPanel.classList.toggle("hidden", unlocked);
+      unlockedPanel.classList.toggle("hidden", !unlocked);
+      if (unlocked) {
+        renderThumbs();
+        renderCard();
+      }
+    }
 
     function renderThumbs() {
       thumbs.innerHTML = "";
@@ -462,15 +469,21 @@
       const oldFallback = photoFrame.querySelector(".fallback-box");
       if (oldFallback) oldFallback.remove();
 
+      let attempt = 0;
       cardImg.style.display = "block";
       cardImg.onerror = () => {
+        attempt++;
+        if (attempt < c.paths.length) {
+          cardImg.src = c.paths[attempt];
+          return;
+        }
         cardImg.style.display = "none";
         const fb = document.createElement("div");
         fb.className = "fallback-box";
-        fb.innerHTML = `الصورة <strong>${c.file}</strong> غير موجودة بعد<br/>ارفعيها داخل مجلد images/`;
+        fb.innerHTML = `الصورة <strong>${c.id}.jpg</strong> غير موجودة بعد<br/>ارفعيها في المستودع`;
         photoFrame.appendChild(fb);
       };
-      cardImg.src = c.file;
+      cardImg.src = c.paths[0];
     }
 
     document.querySelectorAll("[data-st]").forEach(btn => {
@@ -492,7 +505,9 @@
       });
     });
 
-    // المؤقت
+    document.getElementById("previewUnlockBtn").addEventListener("click", () => setRewardState(true));
+    document.getElementById("lockAgainBtn").addEventListener("click", () => setRewardState(false));
+
     let sec = 25 * 60;
     let timer = null;
     const clock = document.getElementById("clock");
@@ -511,6 +526,11 @@
         toggleTimer.textContent = "ابدئي";
         return;
       }
+      if (sec === 0) {
+        sec = 25 * 60;
+        setRewardState(false);
+        drawClock();
+      }
       toggleTimer.textContent = "إيقاف";
       timer = setInterval(() => {
         if (sec > 0) {
@@ -520,6 +540,7 @@
           clearInterval(timer);
           timer = null;
           toggleTimer.textContent = "ابدئي";
+          setRewardState(true);
         }
       }, 1000);
     });
@@ -529,10 +550,10 @@
       timer = null;
       sec = 25 * 60;
       toggleTimer.textContent = "ابدئي";
+      setRewardState(false);
       drawClock();
     });
 
-    // الدفتر
     const notes = document.getElementById("notes");
     const saveState = document.getElementById("saveState");
     notes.value = localStorage.getItem("vc_notes") || "";
@@ -546,8 +567,6 @@
       saveState.textContent = "تم المسح";
     });
 
-    renderThumbs();
-    renderCard();
     drawClock();
   </script>
 </body>
